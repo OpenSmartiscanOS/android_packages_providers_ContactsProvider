@@ -24,6 +24,8 @@
     <uses-permission android:name="android.permission.READ_DEVICE_CONFIG" />
     <uses-permission android:name="android.permission.HIDE_NON_SYSTEM_OVERLAY_WINDOWS" />
     <uses-permission android:name="android.permission.READ_PHONE_NUMBERS" />
+    <!-- Smartiscan: contacts recycle bin notifications (P2.2) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- Permissions required for reading and logging compat changes -->
     <uses-permission android:name="android.permission.READ_COMPAT_CHANGE_CONFIG" />
     <uses-permission android:name="android.permission.LOG_COMPAT_CHANGE" />
@@ -40,6 +42,12 @@
         android:name="android.contacts.permission.MANAGE_SIM_ACCOUNTS"
         android:label="Change known SIM accounts in ContactsProvider."
         android:protectionLevel="signature"/>
+
+    <!-- Smartiscan: contacts recycle bin (P2.2) -->
+    <permission
+        android:name="org.smartiscan.permission.CONTACTS_RECYCLE_BIN"
+        android:label="Access the contacts recycle bin"
+        android:protectionLevel="signature|privileged" />
 
     <application android:process="android.process.acore"
         android:label="@string/app_label"
@@ -68,6 +76,15 @@
                     android:readPermission="android.permission.GLOBAL_SEARCH" />
             <grant-uri-permission android:pathPattern=".*" />
         </provider>
+
+        <!-- Smartiscan: contacts recycle bin (P2.2) -->
+        <provider android:name="org.smartiscan.providers.contacts.recyclebin.RecycleBinProvider"
+            android:authorities="org.smartiscan.contacts.recyclebin"
+            android:multiprocess="false"
+            android:exported="true"
+            android:syncable="false"
+            android:grantUriPermissions="false"
+            android:permission="org.smartiscan.permission.CONTACTS_RECYCLE_BIN" />
 
         <provider android:name="CallLogProvider"
             android:authorities="call_log"

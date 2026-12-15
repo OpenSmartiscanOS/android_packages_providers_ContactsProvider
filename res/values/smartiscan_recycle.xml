@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Smartiscan: contacts recycle bin (P2.2). -->
+<resources>
+    <!-- Packages that count as first party: always saved to the bin, never notified about. -->
+    <string-array name="config_smartiscanContactsFirstParty" translatable="false">
+        <item>org.smartiscan.contacts</item>
+        <item>org.smartiscan.dialer</item>
+    </string-array>
+
+    <string name="smartiscan_recycle_channel" translatable="false">联系人回收站</string>
+    <string name="smartiscan_recycle_title" translatable="false">“%1$s”删除了你的联系人</string>
+    <string name="smartiscan_recycle_content_one" translatable="false">已删除 1 个，点击前往回收站恢复 &gt;</string>
+    <string name="smartiscan_recycle_content_many" translatable="false">已删除 %1$d 个，点击前往回收站恢复 &gt;</string>
+    <string name="smartiscan_recycle_failed" translatable="false">联系人已删除，但未能放入回收站</string>
+</resources>

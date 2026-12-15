@@ -237,6 +237,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.CountDownLatch;
 import java.util.function.Supplier;
+import org.smartiscan.providers.contacts.recyclebin.SmartiscanRecycle;
 
 /**
  * Contacts content provider. The contract between this provider and applications
@@ -3282,6 +3283,8 @@ public class ContactsProvider2 extends AbstractContactsProvider
 
         if (!forProfile) {
             updateSearchIndexInTransaction(db);
+            // Smartiscan: H3 hand committed recycle-bin snapshots to the worker thread (HOOKS.md P2.2).
+            SmartiscanRecycle.onCommit();
         }
 
         if (mProviderStatusUpdateNeeded) {
@@ -4585,6 +4588,8 @@ public class ContactsProvider2 extends AbstractContactsProvider
         try {
             while (c.moveToNext()) {
                 long rawContactId = c.getLong(0);
+                // Smartiscan: H1 contacts recycle bin snapshot (HOOKS.md P2.2); no-op when switched off.
+                SmartiscanRecycle.beforeDeleteRawContact(getContext(), db, mTransactionHolder.get(), rawContactId, callerIsSyncAdapter, getCallingPackage(), inProfileMode());
                 if (rawContactIsLocal(rawContactId)) {
                     localRawContactIds.add(rawContactId);
                 } else {
@@ -4611,6 +4616,9 @@ public class ContactsProvider2 extends AbstractContactsProvider
         mProviderStatusUpdateNeeded = true;
 
         final SQLiteDatabase db = mDbHelper.get().getWritableDatabase();
+
+        // Smartiscan: H2 contacts recycle bin snapshot (HOOKS.md P2.2); must run before deleteContactIfSingleton below.
+        SmartiscanRecycle.beforeDeleteRawContact(getContext(), db, mTransactionHolder.get(), rawContactId, callerIsSyncAdapter, getCallingPackage(), inProfileMode());
 
         // Find and delete stream items associated with the raw contact.
         Cursor c = db.query(Tables.STREAM_ITEMS,
