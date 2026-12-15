@@ -21,7 +21,8 @@ public final class RecycleBinDb extends SQLiteOpenHelper {
 
     public static synchronized RecycleBinDb get(Context context) {
         if (sInstance == null) {
-            sInstance = new RecycleBinDb(context.getApplicationContext());
+            final Context app = context.getApplicationContext(); // null while providers are created
+            sInstance = new RecycleBinDb(app != null ? app : context);
         }
         return sInstance;
     }

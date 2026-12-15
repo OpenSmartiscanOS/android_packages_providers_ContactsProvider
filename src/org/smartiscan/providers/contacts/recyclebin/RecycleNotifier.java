@@ -43,7 +43,9 @@ final class RecycleNotifier {
     /** Creates the worker thread and the settings cache. Idempotent; the first call may read Settings. */
     static synchronized void ensureInit(Context context) {
         if (sHandler == null) {
-            sContext = context.getApplicationContext();
+            // Providers are created before the Application: getApplicationContext() can still be null here
+            final Context app = context.getApplicationContext();
+            sContext = app != null ? app : context;
             final HandlerThread t = new HandlerThread("SmartiscanRecycle");
             t.start();
             sHandler = new Handler(t.getLooper());
